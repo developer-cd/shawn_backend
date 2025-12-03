@@ -12,7 +12,7 @@ module.exports = {
   },
   mongoUri: process.env.MONGO_URI,
   sql: {
-    dialect: process.env.SQL_DIALECT || 'postgres',
+    dialect: process.env.SQL_DIALECT || 'mysql',
     host: process.env.SQL_HOST,
     port: process.env.SQL_PORT,
     username: process.env.SQL_USER,

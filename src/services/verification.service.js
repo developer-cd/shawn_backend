@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const PREFIX = 'verify:';
 const EXPIRES = process.env.EMAIL_VERIFICATION_EXPIRES || '1d';
 
-const generateVerification = async (userId) => {
+const         generateVerification = async (userId) => {
   const jti = crypto.randomUUID();
   const token = jwt.sign({ id: userId }, process.env.EMAIL_VERIFICATION_SECRET || config.jwt.refreshSecret, { expiresIn: EXPIRES, jwtid: jti });
   // store token hashed for one-time use
