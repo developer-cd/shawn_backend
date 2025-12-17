@@ -1,302 +1,263 @@
 {
-	"info": {
-		"_postman_id": "freetime-api-collection",
-		"name": "FreeTime API",
-		"description": "FreeTime Social Coordination App API Collection",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-	},
-	"item": [
-		{
-			"name": "Health Check",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "{{base_url}}/health",
-					"host": ["{{base_url}}"],
-					"path": ["health"]
-				}
-			}
-		},
-		{
-			"name": "Auth",
-			"item": [
-				{
-					"name": "Register",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"if (pm.response.code === 201) {",
-									"    const jsonData = pm.response.json();",
-									"    pm.environment.set(\"access_token\", jsonData.tokens.access);",
-									"    pm.environment.set(\"refresh_token\", jsonData.tokens.refresh);",
-									"    pm.environment.set(\"user_id\", jsonData.user.id);",
-									"}"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"name\": \"Test User\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/auth/register",
-							"host": ["{{base_url}}"],
-							"path": ["api", "auth", "register"]
-						}
-					}
-				},
-				{
-					"name": "Login",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"if (pm.response.code === 200) {",
-									"    const jsonData = pm.response.json();",
-									"    pm.environment.set(\"access_token\", jsonData.tokens.access);",
-									"    pm.environment.set(\"refresh_token\", jsonData.tokens.refresh);",
-									"    pm.environment.set(\"user_id\", jsonData.user.id);",
-									"}"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/auth/login",
-							"host": ["{{base_url}}"],
-							"path": ["api", "auth", "login"]
-						}
-					}
-				},
-				{
-					"name": "Refresh Token",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/auth/refresh",
-							"host": ["{{base_url}}"],
-							"path": ["api", "auth", "refresh"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Friends",
-			"item": [
-				{
-					"name": "Get Friends List",
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{access_token}}"
-							}
-						],
-						"url": {
-							"raw": "{{base_url}}/api/friends/list",
-							"host": ["{{base_url}}"],
-							"path": ["api", "friends", "list"]
-						}
-					}
-				},
-				{
-					"name": "Send Friend Request",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{access_token}}"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"addresseeId\": \"target-user-uuid-here\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/friends/request",
-							"host": ["{{base_url}}"],
-							"path": ["api", "friends", "request"]
-						}
-					}
-				},
-				{
-					"name": "Get Pending Requests",
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{access_token}}"
-							}
-						],
-						"url": {
-							"raw": "{{base_url}}/api/friends/pending",
-							"host": ["{{base_url}}"],
-							"path": ["api", "friends", "pending"]
-						}
-					}
-				},
-				{
-					"name": "Get Sent Requests",
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{access_token}}"
-							}
-						],
-						"url": {
-							"raw": "{{base_url}}/api/friends/sent",
-							"host": ["{{base_url}}"],
-							"path": ["api", "friends", "sent"]
-						}
-					}
-				},
-				{
-					"name": "Accept Friend Request",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{access_token}}"
-							}
-						],
-						"url": {
-							"raw": "{{base_url}}/api/friends/request/:requestId/accept",
-							"host": ["{{base_url}}"],
-							"path": ["api", "friends", "request", ":requestId", "accept"],
-							"variable": [
-								{
-									"key": "requestId",
-									"value": "request-id-here"
-								}
-							]
-						}
-					}
-				},
-				{
-					"name": "Reject Friend Request",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{access_token}}"
-							}
-						],
-						"url": {
-							"raw": "{{base_url}}/api/friends/request/:requestId/reject",
-							"host": ["{{base_url}}"],
-							"path": ["api", "friends", "request", ":requestId", "reject"],
-							"variable": [
-								{
-									"key": "requestId",
-									"value": "request-id-here"
-								}
-							]
-						}
-					}
-				},
-				{
-					"name": "Get Friendship Status",
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{access_token}}"
-							}
-						],
-						"url": {
-							"raw": "{{base_url}}/api/friends/status/:targetUserId",
-							"host": ["{{base_url}}"],
-							"path": ["api", "friends", "status", ":targetUserId"],
-							"variable": [
-								{
-									"key": "targetUserId",
-									"value": "user-id-here"
-								}
-							]
-						}
-					}
-				},
-				{
-					"name": "Remove Friend",
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{access_token}}"
-							}
-						],
-						"url": {
-							"raw": "{{base_url}}/api/friends/:friendId",
-							"host": ["{{base_url}}"],
-							"path": ["api", "friends", ":friendId"],
-							"variable": [
-								{
-									"key": "friendId",
-									"value": "friend-id-here"
-								}
-							]
-						}
-					}
-				}
-			]
-		}
-	],
-	"variable": [
-		{
-			"key": "base_url",
-			"value": "http://localhost:4000"
-		}
-	]
+    "info": {
+        "_postman_id": "freetime-api-collection",
+        "name": "FreeTime API",
+        "description": "FreeTime Social Coordination App API Collection",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [{
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/health",
+                    "host": ["{{base_url}}"],
+                    "path": ["health"]
+                }
+            }
+        },
+        {
+            "name": "Auth",
+            "item": [{
+                    "name": "Register",
+                    "event": [{
+                        "listen": "test",
+                        "script": {
+                            "exec": [
+                                "if (pm.response.code === 201) {",
+                                "    const jsonData = pm.response.json();",
+                                "    pm.environment.set(\"access_token\", jsonData.tokens.access);",
+                                "    pm.environment.set(\"refresh_token\", jsonData.tokens.refresh);",
+                                "    pm.environment.set(\"user_id\", jsonData.user.id);",
+                                "}"
+                            ],
+                            "type": "text/javascript"
+                        }
+                    }],
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"name\": \"Test User\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/auth/register",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "auth", "register"]
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "event": [{
+                        "listen": "test",
+                        "script": {
+                            "exec": [
+                                "if (pm.response.code === 200) {",
+                                "    const jsonData = pm.response.json();",
+                                "    pm.environment.set(\"access_token\", jsonData.tokens.access);",
+                                "    pm.environment.set(\"refresh_token\", jsonData.tokens.refresh);",
+                                "    pm.environment.set(\"user_id\", jsonData.user.id);",
+                                "}"
+                            ],
+                            "type": "text/javascript"
+                        }
+                    }],
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/auth/login",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "auth", "login"]
+                        }
+                    }
+                },
+                {
+                    "name": "Refresh Token",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/auth/refresh",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "auth", "refresh"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Friends",
+            "item": [{
+                    "name": "Get Friends List",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{access_token}}"
+                        }],
+                        "url": {
+                            "raw": "{{base_url}}/api/friends/list",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "friends", "list"]
+                        }
+                    }
+                },
+                {
+                    "name": "Send Friend Request",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"addresseeId\": \"target-user-uuid-here\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/friends/request",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "friends", "request"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Pending Requests",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{access_token}}"
+                        }],
+                        "url": {
+                            "raw": "{{base_url}}/api/friends/pending",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "friends", "pending"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Sent Requests",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{access_token}}"
+                        }],
+                        "url": {
+                            "raw": "{{base_url}}/api/friends/sent",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "friends", "sent"]
+                        }
+                    }
+                },
+                {
+                    "name": "Accept Friend Request",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{access_token}}"
+                        }],
+                        "url": {
+                            "raw": "{{base_url}}/api/friends/request/:requestId/accept",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "friends", "request", ":requestId", "accept"],
+                            "variable": [{
+                                "key": "requestId",
+                                "value": "request-id-here"
+                            }]
+                        }
+                    }
+                },
+                {
+                    "name": "Reject Friend Request",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{access_token}}"
+                        }],
+                        "url": {
+                            "raw": "{{base_url}}/api/friends/request/:requestId/reject",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "friends", "request", ":requestId", "reject"],
+                            "variable": [{
+                                "key": "requestId",
+                                "value": "request-id-here"
+                            }]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Friendship Status",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{access_token}}"
+                        }],
+                        "url": {
+                            "raw": "{{base_url}}/api/friends/status/:targetUserId",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "friends", "status", ":targetUserId"],
+                            "variable": [{
+                                "key": "targetUserId",
+                                "value": "user-id-here"
+                            }]
+                        }
+                    }
+                },
+                {
+                    "name": "Remove Friend",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{access_token}}"
+                        }],
+                        "url": {
+                            "raw": "{{base_url}}/api/friends/:friendId",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "friends", ":friendId"],
+                            "variable": [{
+                                "key": "friendId",
+                                "value": "friend-id-here"
+                            }]
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [{
+        "key": "base_url",
+        "value": "http://localhost:4000"
+    }]
 }
-
